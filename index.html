@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comercial Matos | Soluções Integradas B2B e B2G</title>
+    <link rel="icon" href="logo.png" type="image/png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1c44c4;
+            --primary-hover: #1533a0;
+            --dark-blue: #0f2573;
+            --light-blue-glow: rgba(28, 68, 196, 0.25);
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-medium: #475569;
+            --text-light: #64748b;
+            --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --radius-xl: 28px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #fafbff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .logo img {
+            height: 42px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+            padding: 0.4rem 0;
+            transition: color var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+            transition: width var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background: var(--primary-blue);
+            color: var(--white) !important;
+            padding: 0.6rem 1.4rem !important;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--transition) !important;
+        }
+
+        .btn-nav::after {
+            display: none !important;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(28, 68, 196, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+            background: none;
+            border: none;
+            padding: 0.4rem;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 150px 5% 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 560px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e8eeff;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(28, 68, 196, 0.15);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition);
+            border: 2px solid var(--primary-blue);
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(28, 68, 196, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-blue);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition);
+            border: 2px solid var(--primary-blue);
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: #f0f4ff;
+            transform: translateY(-2px);
+        }
+
+        /* ====== IMAGEM COM EFEITO AZUL (brilho e profundidade) ====== */
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .hero-illustration {
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /*border-radius: var(--radius-xl);*/
+            /* efeito azul principal: camada de brilho + sombra azul */
+            /* background: radial-gradient(circle at 30% 30%, rgba(28, 68, 196, 0.08), transparent 70%);*/
+            transition: box-shadow 0.6s ease, transform 0.6s ease;
+        }
+
+        /* camada de brilho azul que envolve a imagem */
+        .hero-illustration::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            /* border-radius: var(--radius-xl);*/
+            /* background: linear-gradient(135deg, rgba(28, 68, 196, 0.25), rgba(59, 107, 255, 0.08));*/
+            /* filter: blur(18px);*/
+            z-index: 0;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            opacity: 0.7;
+            transform: scale(0.96);
+        }
+
+        .hero-illustration:hover::before {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+
+        .hero-illustration::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: var(--radius-xl);
+            background: transparent;
+            /*box-shadow: 0 20px 50px rgba(28, 68, 196, 0.25);
+            z-index: 0;
+            transition: box-shadow 0.5s ease;*/
+        }
+
+        .hero-illustration:hover::after {
+            /*box-shadow: 0 30px 70px rgba(28, 68, 196, 0.35);*/
+        }
+
+        .hero-illustration img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-xl);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease;
+        }
+
+        .hero-illustration img:hover {
+            transform: scale(1.02) translateY(-6px);
+            /* box-shadow: 0 25px 50px rgba(28, 68, 196, 0.2);*/
+        }
+
+        /* bolhas decorativas azuis (opcional, mas reforça o efeito) */
+        .hero-illustration .glow-dot {
+            position: absolute;
+            border-radius: 50%;
+            /*background: rgba(28, 68, 196, 0.07);*/
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glow-dot-1 {
+            width: 140px;
+            height: 140px;
+            top: -30px;
+            right: -20px;
+            background: radial-gradient(circle, rgba(28, 68, 196, 0.12), transparent 70%);
+            filter: blur(30px);
+        }
+
+        .glow-dot-2 {
+            width: 100px;
+            height: 100px;
+            bottom: -20px;
+            left: -20px;
+            background: radial-gradient(circle, rgba(59, 107, 255, 0.10), transparent 70%);
+            filter: blur(24px);
+        }
+
+        /* diferencais */
+        .differentials {
+            padding: 80px 5%;
+            background: var(--white);
+        }
+
+        .differentials-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .diff-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: var(--white);
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: all var(--transition);
+        }
+
+        .diff-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 10px 30px rgba(28, 68, 196, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .diff-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .diff-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .diff-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* B2G */
+        .b2g-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1535a8 100%);
+            color: var(--white);
+            padding: 100px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .b2g-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .b2g-section .section-label {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .b2g-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .b2g-section .b2g-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .b2g-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2.5rem 1.8rem;
+            border-radius: 20px;
+            transition: all var(--transition);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card i {
+            font-size: 2.4rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* serviços */
+        .services {
+            padding: 100px 5%;
+            background: #f8faff;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: #e8eeff;
+            color: var(--primary-blue);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            background: var(--white);
+            padding: 2rem 1.8rem;
+            border-radius: 20px;
+            border: 1px solid #e8ecf1;
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .service-item:hover {
+            border-color: #c5d0f0;
+            box-shadow: 0 10px 30px rgba(28, 68, 196, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .service-item .icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background: #e8eeff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.2rem;
+            transition: all var(--transition);
+        }
+
+        .service-item:hover .icon-wrapper {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .service-item .icon-wrapper i {
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            transition: color var(--transition);
+        }
+
+        .service-item:hover .icon-wrapper i {
+            color: var(--white);
+        }
+
+        .service-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-item .cnae {
+            display: inline-block;
+            background: #f1f5f9;
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-item p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 80px 5%;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
+            padding: 3.5rem 3rem;
+            border-radius: 28px;
+            border: 1px solid #dde3f5;
+        }
+
+        .cta-container h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-container p {
+            color: var(--text-medium);
+            margin-bottom: 2rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 4rem 5% 1.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            max-width: 1280px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo img {
+            height: 36px;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .footer ul li i {
+            color: var(--primary-blue);
+            font-size: 0.8rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        .footer ul li a {
+            color: #94a3b8;
+            transition: color var(--transition);
+        }
+
+        .footer ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+            font-size: 0.85rem;
+            color: #64748b;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition);
+            box-shadow: 0 8px 24px rgba(28, 68, 196, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 130px;
+                gap: 2.5rem;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-illustration {
+                max-width: 380px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 75%;
+                max-width: 320px;
+                height: calc(100vh - 70px);
+                background: var(--white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2.5rem 2rem;
+                transition: right var(--transition);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                border-radius: 20px 0 0 20px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.05rem;
+                padding: 0.6rem 0;
+            }
+
+            .btn-nav {
+                margin-top: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .b2g-section h2 {
+                font-size: 2rem;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-container {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Logo Comercial Matos">
+                Comercial Matos
+            </a>
+            <button class="mobile-menu-btn" aria-label="Abrir menu" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#orgaos-publicos">Setor Público</a></li>
+                <li><a href="#solucoes">Soluções</a></li>
+                <li><a href="#contato" class="btn-nav">Fale Conosco</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero fade-in">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-circle-check"></i> Fornecedor homologado para licitações
+            </div>
+            <h1>Sua parceira <span>estratégica</span> em suprimentos e infraestrutura</h1>
+            <p>Atendemos clientes finais, empresas e somos especialistas no fornecimento ágil e transparente para Órgãos
+                Públicos (B2G).</p>
+            <div class="hero-buttons">
+                <a href="#contato" class="btn-primary">
+                    Solicitar Cotação <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="#solucoes" class="btn-outline">
+                    Nossas Soluções <i class="fa-solid fa-chevron-down"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="">
+                <img src="parceria_comercial_matos.png" alt="Parceria Comercial Matos" />
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="differentials">
+        <div class="differentials-container fade-in">
+            <div class="diff-card">
+                <i class="fa-solid fa-file-shield"></i>
+                <h3>Documentação Regular</h3>
+                <p>SICAF atualizado, certidões negativas e total conformidade fiscal para empenhos.</p>
+            </div>
+            <div class="diff-card">
+                <i class="fa-solid fa-tags"></i>
+                <h3>Ampla Variedade CNAE</h3>
+                <p>Mais de 14 CNAEs ativos cobrindo informática, construção, refrigeração e muito mais.</p>
+            </div>
+            <div class="diff-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Logística Ágil</h3>
+                <p>Entregas pontuais em prefeituras, secretarias e autarquias em todo o Brasil.</p>
+            </div>
+            <div class="diff-card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Atendimento Especializado</h3>
+                <p>Equipe preparada para entender as necessidades específicas de cada cliente.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="orgaos-publicos" class="b2g-section">
+        <div class="b2g-container fade-in">
+            <span class="section-label">Setor Público</span>
+            <h2>Prontos para Atender o Governo</h2>
+            <p class="b2g-subtitle">
+                A Comercial Matos (CNPJ: 67.548.288/0001-04) possui ampla capacitação técnica e regularidade fiscal para
+                participar de licitações, pregões eletrônicos e dispensas de licitação em todo o território nacional.
+            </p>
+            <div class="b2g-features">
+                <div class="feature-card">
+                    <i class="fa-solid fa-check-double"></i>
+                    <h3>Documentação em Dia</h3>
+                    <p>SICAF atualizado e certidões negativas prontas para emissão de empenhos.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>Variedade de CNAEs</h3>
+                    <p>De equipamentos de informática a materiais de construção e refrigeração.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <h3>Logística Eficiente</h3>
+                    <p>Entrega pontual nas secretarias, prefeituras e autarquias de todo o país.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solucoes" class="services">
+        <div class="section-header fade-in">
+            <span class="section-label">Nossas Soluções</span>
+            <h2 class="section-title">14 CNAEs Autorizados</h2>
+            <p class="section-subtitle">Confira abaixo todas as áreas em que estamos habilitados a atuar com excelência.
+            </p>
+        </div>
+        <div class="service-grid fade-in">
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-computer"></i></div>
+                <h3>Equipamentos e Suprimentos de Informática</h3>
+                <span class="cnae">CNAE: 4751-2/01</span>
+                <p>Comércio varejista especializado de computadores, hardwares e suprimentos em geral.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-hard-hat"></i></div>
+                <h3>Materiais de Construção</h3>
+                <span class="cnae">CNAE: 4744-0/99</span>
+                <p>Comerciante independente e varejista de materiais de construção em geral.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Instalação e Manutenção Elétrica</h3>
+                <span class="cnae">CNAE: 4321-5/00</span>
+                <p>Instalador de equipamentos de segurança domiciliar e empresarial.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-couch"></i></div>
+                <h3>Comércio de Móveis</h3>
+                <span class="cnae">CNAE: 4754-7/01</span>
+                <p>Comerciante independente de móveis residenciais e comerciais.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-fill-drip"></i></div>
+                <h3>Recarga de Cartuchos</h3>
+                <span class="cnae">CNAE: 4751-2/02</span>
+                <p>Serviços independentes de recarga de cartuchos e toners para equipamentos de informática.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-car"></i></div>
+                <h3>Peças e Acessórios Automotivos</h3>
+                <span class="cnae">CNAE: 4530-7/03</span>
+                <p>Comércio a varejo de peças e acessórios novos para veículos automotores.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-network-wired"></i></div>
+                <h3>Instalação de Redes e Telecom</h3>
+                <span class="cnae">CNAE: 6190-6/99</span>
+                <p>Instalação de redes de computadores e outras atividades de telecomunicações.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                <h3>Manutenção de Computadores</h3>
+                <span class="cnae">CNAE: 9511-8/00</span>
+                <p>Reparação, manutenção e assistência técnica de computadores e equipamentos periféricos.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-tv"></i></div>
+                <h3>Eletrodomésticos, Áudio e Vídeo</h3>
+                <span class="cnae">CNAE: 4753-9/00</span>
+                <p>Comércio varejista especializado de eletrodomésticos e equipamentos de áudio e vídeo.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-snowflake"></i></div>
+                <h3>Ar Condicionado e Refrigeração</h3>
+                <span class="cnae">CNAE: 4322-3/02</span>
+                <p>Instalação, manutenção e reparo de sistemas centrais de ar condicionado, ventilação e refrigeração.
+                </p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>Artigos de Iluminação</h3>
+                <span class="cnae">CNAE: 4754-7/03</span>
+                <p>Comércio varejista focado em lâmpadas, luminárias e artigos de iluminação em geral.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Sistemas de Segurança Residencial</h3>
+                <span class="cnae">CNAE: 4759-8/99</span>
+                <p>Comércio varejista de itens de uso doméstico e sistemas de segurança residencial.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-phone-volume"></i></div>
+                <h3>Equipamentos de Telefonia</h3>
+                <span class="cnae">CNAE: 4752-1/00</span>
+                <p>Comércio varejista especializado em aparelhos de telefonia, comunicação e infraestrutura relacionada.
+                </p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-print"></i></div>
+                <h3>Equipamentos para Escritório</h3>
+                <span class="cnae">CNAE: 4789-0/07</span>
+                <p>Comércio varejista de suprimentos e equipamentos especializados para montar ou atualizar seu
+                    escritório.</p>
+            </div>
+            <div class="service-item">
+                <div class="icon-wrapper"><i class="fa-solid fa-box-open"></i></div>
+                <h3>Comércio Varejista de Outros Artigos</h3>
+                <span class="cnae">CNAE: 4759-8/99</span>
+                <p>Itens de uso doméstico, utilidades, limpeza, organização, decorações e muito mais.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section fade-in">
+        <div class="cta-container">
+            <h2>Vamos trabalhar juntos?</h2>
+            <p>Entre em contato conosco e descubra como podemos atender sua empresa ou órgão público com eficiência e
+                transparência.</p>
+            <a href="#contato" class="btn-primary">
+                Entrar em Contato <i class="fa-solid fa-paper-plane"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer id="contato" class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <img src="logo-branca.png" alt="Logo Comercial Matos">
+                    Comercial Matos
+                </div>
+                <p class="footer-desc">Compromisso com a qualidade e agilidade em vendas corporativas e governamentais.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61590735881641&locale=pt_BR" target="_blank"
+                        aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/matostechgyn/" target="_blank" aria-label="Instagram"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://api.whatsapp.com/send?phone=62991578120&text=Ol%C3%A1,%20vim%20do%20site%20Comercial%20te%20Matos?"
+                        target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <ul>
+                    <li><i class="fa-solid fa-envelope"></i> comercialmatostech@gmail.com</li>
+                    <li><i class="fa-solid fa-phone"></i> (62) 99157-8120</li>
+                    <li><i class="fa-solid fa-clock"></i> Seg - Sex: 8h às 18h</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Localização</h4>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Goiânia - GO, Brasil</li>
+                    <li><i class="fa-solid fa-globe"></i> Atendimento para todo o país</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Links Úteis</h4>
+                <ul>
+                    <li><a href="#inicio"><i class="fa-solid fa-chevron-right"></i> Início</a></li>
+                    <li><a href="#orgaos-publicos"><i class="fa-solid fa-chevron-right"></i> Setor Público</a></li>
+                    <li><a href="#solucoes"><i class="fa-solid fa-chevron-right"></i> Soluções</a></li>
+                    <li><a href="#contato"><i class="fa-solid fa-chevron-right"></i> Contato</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Comercial Matos. Todos os direitos reservados. | CNPJ: 67.548.288/0001-04</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // header scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // back to top
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) backToTopBtn.classList.add('visible');
+            else backToTopBtn.classList.remove('visible');
+        });
+        backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // fade-in
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        fadeElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
