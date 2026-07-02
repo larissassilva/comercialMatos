@@ -850,6 +850,40 @@
                 padding: 2.5rem 1.5rem;
             }
         }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #1c44c4;
+            color: var(--white);
+            border-radius: 50px;
+            font-size: 34px;
+            box-shadow: 0 8px 24px rgba(28, 68, 196, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px) scale(1.05);
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 28px;
+                bottom: 85px;
+                right: 20px;
+            }
+        }
     </style>
 </head>
 
@@ -1080,7 +1114,7 @@
                         aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
                     <a href="https://www.instagram.com/matostechgyn/" target="_blank" aria-label="Instagram"><i
                             class="fa-brands fa-instagram"></i></a>
-                    <a href="https://api.whatsapp.com/send?phone=62991578120&text=Ol%C3%A1,%20vim%20do%20site%20Comercial%20te%20Matos?"
+                    <a href="https://api.whatsapp.com/send?phone=62991578120&text=Ol%C3%A1,%20vim%20do%20site%20Comercial%20Matos!"
                         target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
@@ -1111,12 +1145,20 @@
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 Comercial Matos. Todos os direitos reservados. | CNPJ: 67.548.288/0001-04</p>
+            <p>Desenvolvido por
+                <a href="https://midiajatai.com.br" target="_blank" aria-label="Mídia Jataí">Mídia Jataí</a>
+            </p>
         </div>
     </footer>
 
     <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
         <i class="fa-solid fa-chevron-up"></i>
     </button>
+
+    <a href="https://api.whatsapp.com/send?phone=62991578120&text=Ol%C3%A1,%20vim%20do%20site%20Comercial%20Matos!"
+        target="_blank" aria-label="WhatsApp" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <script>
         // mobile menu
